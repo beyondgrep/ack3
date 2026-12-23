@@ -48,7 +48,7 @@ sub _test_re_eval {
         is_empty_array( $stdout, 'No output with the errors' );  # If not fixed, will say 'hello executing code ' repeatedly.
 
         is(scalar(@$stderr), 3, 'number of errors as expected' );
-        like($stderr->[0], qr/\QEval-group not allowed at runtime,\E/, "Eval-group blocked in type RE" );
+        like($stderr->[0], qr/\QEval-group not allowed at runtime\E/, "Eval-group blocked in type RE" );
         like($stderr->[1], qr/\QUnknown option: badtype\E/, "Unknown option in type RE" );
         like($stderr->[2], qr/\QInvalid option on command line\E/, "invalid option reported" );
     }
