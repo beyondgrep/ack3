@@ -3,7 +3,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 178;
+use Test::More tests => 190;
 use lib 't';
 use Util;
 
@@ -155,6 +155,27 @@ for my $opt ( qw( -f -g ) ) {
 
 # -x
 are_mutually_exclusive( '-x', '--files-from', ['-x', '--files-from', $word, $file] );
+
+# GH #367: -x reads a list of files without applying filetype filters.
+for my $opt ( qw( -t -T ) ) {
+    are_mutually_exclusive( '-x', $opt, ['-x', $opt, 'perl', $word], [$opt, 'perl', '-x', $word] );
+}
+are_mutually_exclusive( '-x', '--type', ['-x', '--type=perl', $word], ['--type=noperl', '-x', $word] );
+for my $opt ( qw( --perl --noperl ) ) {
+    are_mutually_exclusive( '-x', $opt, ['-x', $opt, $word], [$opt, '-x', $word] );
+}
+are_mutually_exclusive( '-x', '--mytype', ['--type-set=mytype:ext:txt', '--mytype', '-x', $word] );
+
+subtest '-x allows type definitions and filters from an ackrc' => sub {
+    my $ackrc = create_tempfile( '--perl' );
+    my $files = create_tempfile( $file );
+    my ( $stdout, $stderr ) = pipe_into_ack_with_stderr(
+        $files->filename, '--ackrc', $ackrc->filename, '--type-add=mytype:ext:txt', '-x', '-i', $word
+    );
+    ok( @{$stdout} > 0, 'The file from stdin is searched' );
+    is_empty_array( $stderr, 'No conflicting options' );
+};
+
 for my $opt ( qw( -f -g ) ) {
     are_mutually_exclusive( $opt, '-x',   [$opt, '-x', $word, $file] );
     are_mutually_exclusive( $opt, '--files-from', [$opt, '--files-from', $word, $file] );
