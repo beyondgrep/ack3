@@ -7,6 +7,10 @@ Add .jsonc to the --json filetype extensions.
 
 Add --md as a duplicate of --markdown.
 
+[FIXES]
+ack now reports an error when -x and a filetype filter appear on the
+same command line.  Previously, ack silently ignored the filter. (GH #367)
+
 v3.10.0     Sun Jun  7 11:50:37 CDT 2026
 ========================================
 [SECURITY]

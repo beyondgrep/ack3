@@ -1856,8 +1856,9 @@ Force PATTERN to match only whole words.
 An abbreviation for B<--files-from=->. The list of files to search are read
 from standard input, with one line per file.
 
-Note that the list of files is B<not> filtered in any way.  If you add
-C<--type=html> in addition to C<-x>, the C<--type> will be ignored.
+The list of files is B<not> filtered.  Specifying a filetype filter
+such as C<--type=html> or C<--noperl> on the same command line as
+C<-x> is an error.
 
 =item B<-1>
 

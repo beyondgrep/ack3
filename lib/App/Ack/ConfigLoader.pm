@@ -755,6 +755,15 @@ sub _check_for_mutex_options {
 
     my @used = sort { lc $a cmp lc $b } keys %{$used};
 
+    # Filetype switches are defined at runtime, so they aren't in the generated mutex table.
+    if ( exists $used->{x} ) {
+        for my $opt ( @used ) {
+            if ( $opt eq 't' || $opt eq 'T' || exists $type_specs->{"$opt!"} ) {
+                $mutex->{x}{$opt} = 1;
+            }
+        }
+    }
+
     for my $i ( @used ) {
         for my $j ( @used ) {
             next if $i eq $j;
@@ -831,9 +840,11 @@ we store it in C<@raw> as "--proximate".
         );
 
         my $sub_count = sub {
-            my $arg = shift;
+            my ( $arg, $value ) = @_;
 
             $arg = "$arg";
+            # Getopt::Long reports --noperl as "perl" with a false value.
+            $arg = "no$arg" if !$value && exists $type_specs->{"$arg!"};
             $raw[$raw_pos] = length($arg) == 1 ? "-$arg" : "--$arg";
             $raw_pos++;
         };
