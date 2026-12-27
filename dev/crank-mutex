@@ -14,7 +14,7 @@ sub invalid_combinations {
     my @file_lists = qw( -f -g -l -L );
     my @output     = qw( -o --output );
     my @fg         = qw( -f -g );
-    my @case       = qw( -i -I --smart-case );
+    my @case       = qw( -i -I -S );
 
     return (
         [qw(--and)]      => [qw( --or )],

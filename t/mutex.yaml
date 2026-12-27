@@ -10,6 +10,26 @@ stderr: |
   ack: Options '-f' and '-g' can't be used together.
 
 ---
+name: -f and -S
+args:
+  - -f -S
+  - -S -f
+exitcode: 255
+stdout:
+stderr: |
+  ack: Options '-f' and '-S' can't be used together.
+
+---
+name: -f and --smart-case
+args:
+  - -f --smart-case
+  - --smart-case -f
+exitcode: 255
+stdout:
+stderr: |
+  ack: Options '-f' and '--smart-case' can't be used together.
+
+---
 name: -f and -p
 args:
   - -f -p

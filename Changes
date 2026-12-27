@@ -7,6 +7,10 @@ Add .jsonc to the --json filetype extensions.
 
 Add --md as a duplicate of --markdown.
 
+[FIXES]
+ack now rejects -f with -S or --smart-case, just as it does with -i
+and -I. (GH #240)
+
 v3.10.0     Sun Jun  7 11:50:37 CDT 2026
 ========================================
 [SECURITY]

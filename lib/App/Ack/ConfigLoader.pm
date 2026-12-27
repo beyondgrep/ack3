@@ -946,6 +946,9 @@ sub mutex_options {
             v => 1,
             'with-filename' => 1,
         },
+        S => {
+            f => 1,
+        },
         and => {
             or => 1,
         },
@@ -991,6 +994,7 @@ sub mutex_options {
             H => 1,
             I => 1,
             L => 1,
+            S => 1,
             break => 1,
             c => 1,
             column => 1,
@@ -1008,7 +1012,6 @@ sub mutex_options {
             output => 1,
             p => 1,
             passthru => 1,
-            'smart-case' => 1,
             u => 1,
             v => 1,
             x => 1,
@@ -1177,9 +1180,6 @@ sub mutex_options {
             l => 1,
             o => 1,
             output => 1,
-        },
-        'smart-case' => {
-            f => 1,
         },
         u => {
             f => 1,
