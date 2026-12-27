@@ -3,7 +3,7 @@
 use warnings;
 use strict;
 
-use Test::More tests => 7;
+use Test::More tests => 8;
 
 use lib 't';
 use Util;
@@ -16,6 +16,14 @@ my $getty = reslash( 't/text/gettysburg.txt' );
 # Spacing that the filenames take up.
 my $spc_b = ' ' x length( $bill_ );
 my $spc_g = ' ' x length( $getty );
+
+
+{
+    my $file = create_tempfile( 'abc', 'misses' );
+    my @expected = ( 'abc', 'misses', '  ^^ ^' );
+
+    ack_lists_match( [ '--underline', 's*', $file->filename ], \@expected, 'Underline matches after empty ones' );
+}
 
 
 subtest 'Single file' => sub {

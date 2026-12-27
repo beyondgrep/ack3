@@ -2,6 +2,11 @@ History file for ack 3.  https://beyondgrep.com/
 
 NEXT
 ========================================
+[FIXES]
+Color and underline all nonempty matches, even if the pattern also
+matches the empty string.  For example, 's*' now highlights both runs
+of s in 'misses'. (GH #342)
+
 [ENHANCEMENTS]
 Add .jsonc to the --json filetype extensions.
 
