@@ -8,7 +8,7 @@ use Test::More;
 use lib 't';
 use Util;
 
-plan tests => 15;
+plan tests => 16;
 
 prep_environment();
 
@@ -58,6 +58,17 @@ MULTIPLE_MATCHES: {
     is_deeply( \@results, [
         "\"A huge human foot d'or, in a field ${match}azure${color_end}; the foot crushes a ${match}serpent${color_end}$line_end",
     ] );
+}
+
+
+EMPTY_MATCHES: {
+    my $file = create_tempfile( 'abc', 'misses' );
+    my @expected = (
+        'abc',
+        "mi${match}ss${color_end}e${match}s${color_end}$line_end",
+    );
+
+    ack_lists_match( [ '--color', 's*', $file->filename ], \@expected, 'Highlight nonempty matches after empty ones' );
 }
 
 

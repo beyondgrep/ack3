@@ -965,7 +965,7 @@ sub print_line_with_options {
                 my $match_start = $-[0] // next;
                 my $match_end = $+[0];
                 my $match_length = $match_end - $match_start;
-                last if $match_length <= 0;
+                next if $match_length <= 0;
 
                 my $spaces_needed = $match_start - length $underline;
 
@@ -980,7 +980,7 @@ sub print_line_with_options {
                 my $match_start = $-[0] // next;
                 my $match_end = $+[0];
                 my $match_length = $match_end - $match_start;
-                last if $match_length <= 0;
+                next if $match_length <= 0;
 
                 my $substring    = substr( $line, $match_start, $match_length );
                 my $substitution = Term::ANSIColor::colored( $substring, $ENV{ACK_COLOR_MATCH} );
